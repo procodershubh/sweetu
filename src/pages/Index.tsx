@@ -1,5 +1,6 @@
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+
 import IntroScreen from '../components/IntroScreen';
 import HeartAnimation from '../components/HeartAnimation';
 import FloatingText from '../components/FloatingText';
@@ -17,46 +18,80 @@ const Index = () => {
   const [showSurprise, setShowSurprise] = useState(false);
   const [showModal, setShowModal] = useState(false);
   const [musicPlaying, setMusicPlaying] = useState(false);
+  const audioRef = useRef(null);
+
+  // useEffect(() => {
+  //   // Auto-play background music
+  //   const audio = new Audio("/do.mp3");
+  //   audio.loop = true;
+  //   audio.volume = 1;
+    
+  //   // Try to play music (modern browsers may block autoplay)
+  //   const playMusic = async () => {
+  //     try {
+  //       await audio.play();
+  //       setMusicPlaying(true);
+  //     } catch (error) {
+  //       console.log("Autoplay blocked, user interaction required");
+  //     }
+  //   };
+    
+  //   playMusic();
+
+  //   return () => {
+  //     audio.pause();
+  //   };
+  // }, []);
 
   useEffect(() => {
-    // Auto-play background music
-    const audio = new Audio();
-    audio.src = "https://www.soundjay.com/misc/sounds/romantic-music.mp3";
-    audio.loop = true;
-    audio.volume = 0.3;
-    
-    // Try to play music (modern browsers may block autoplay)
-    const playMusic = async () => {
-      try {
-        await audio.play();
-        setMusicPlaying(true);
-      } catch (error) {
-        console.log("Autoplay blocked, user interaction required");
-      }
-    };
-    
-    playMusic();
+  audioRef.current = new Audio("/do.mp3");
+  audioRef.current.loop = true;
+  audioRef.current.volume = 0.5;
 
-    return () => {
-      audio.pause();
-    };
-  }, []);
+  audioRef.current.play()
+    .then(() => setMusicPlaying(true))
+    .catch(() => console.log("Autoplay blocked"));
+
+  return () => {
+    audioRef.current.pause();
+  };
+}, []);
+  // const handleMusicToggle = () => {
+  //   const audio = document.querySelector('audio');
+  //   if (audio) {
+  //     if (musicPlaying) {
+  //       audio.pause();
+  //     } else {
+  //       audio.play();
+  //     }
+  //     setMusicPlaying(!musicPlaying);
+  //   }
+  // };
+
 
   const handleMusicToggle = () => {
-    const audio = document.querySelector('audio');
-    if (audio) {
-      if (musicPlaying) {
-        audio.pause();
-      } else {
-        audio.play();
-      }
-      setMusicPlaying(!musicPlaying);
+  if (audioRef.current) {
+    if (musicPlaying) {
+      audioRef.current.pause();
+    } else {
+      audioRef.current.play();
     }
-  };
+    setMusicPlaying(!musicPlaying);
+  }
+};
+
+  // const handleEnterSite = () => {
+  //   setShowIntro(false);
+  // };
 
   const handleEnterSite = () => {
-    setShowIntro(false);
-  };
+  setShowIntro(false);
+
+  if (audioRef.current) {
+    audioRef.current.play();
+    setMusicPlaying(true);
+  }
+};
 
   const handleSurpriseClick = () => {
     setShowSurprise(true);
@@ -132,9 +167,9 @@ const Index = () => {
       <SurpriseModal isOpen={showModal} onClose={() => setShowModal(false)} />
 
       {/* Audio element for background music */}
-      <audio loop>
+      {/* <audio loop>
         <source src="https://www.soundjay.com/misc/sounds/romantic-music.mp3" type="audio/mpeg" />
-      </audio>
+      </audio> */}
     </div>
   );
 };
