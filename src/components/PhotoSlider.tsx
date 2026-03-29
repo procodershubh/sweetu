@@ -6,37 +6,34 @@ const PhotoSlider = () => {
   
   // Placeholder images - replace with your actual photos
   const photos = [
-  "https://images.unsplash.com/photo-1627964464837-6328f5931576?q=80&w=688&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", // couple holding hands
+  "/1.jpeg", // couple holding hands
 
-  "https://images.unsplash.com/photo-1627964807070-e19d3ca29bdb?q=80&w=688&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", // couple in sunset
+  "/2.jpeg", // couple in sunset
 
-  "https://plus.unsplash.com/premium_photo-1661367626996-6e75af974221?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", // hugging moment
-
-  "https://plus.unsplash.com/premium_photo-1722686421604-ddcbd5dfa50e?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", // walking in nature
+    "/3.jpeg " ,
+    "/4.jpeg"
   
-  "https://plus.unsplash.com/premium_photo-1658506814710-931319e429b0?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"  // cozy in the snow
 ];
 
 
   const captions = [
-    "Our first adventure together",
-    "That magical sunset",
-    "When you made me laugh so hard",
-    "Our perfect day",
-    "The moment I knew you were the one"
+    "You light up my world effortlessly",
+    "Even in the city of love,I choose you.",
+    "Every view is better with you in it",
+    "Just you,me and peace"
   ];
 
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % photos.length);
-    }, 4000);
+    }, 5000);
 
     return () => clearInterval(timer);
   }, [photos.length]);
 
   return (
     <div className="photo-slider-container">
-      <h2 className="slider-title">Our Beautiful Memories</h2>
+      <h2 className="slider-title">Your Beautiful Memories</h2>
       <div className="slider-wrapper">
         <div className="slider-content">
           <div className="photo-frame">

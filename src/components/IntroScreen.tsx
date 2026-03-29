@@ -9,7 +9,7 @@ const IntroScreen: React.FC<IntroScreenProps> = ({ onEnter }) => {
 
   useEffect(() => {
     // Create heart with random positions and delays
-    const balloonsData = Array.from({ length: 50 }, (_, i) => ({
+    const balloonsData = Array.from({ length: 80 }, (_, i) => ({
       id: i,
       delay: Math.random() * 3,
       left: Math.random() * 90 + 5
@@ -38,7 +38,7 @@ const IntroScreen: React.FC<IntroScreenProps> = ({ onEnter }) => {
       {/* Intro Content */}
       <div className="intro-content">
         <h1 className="intro-title">
-          Something Special
+          Something Special For My Sweety Bacha💑
           <br />
           <span className="intro-subtitle">Awaits You</span>
         </h1>

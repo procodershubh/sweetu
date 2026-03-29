@@ -5,7 +5,7 @@ const AnimatedImageGrid: React.FC = () => {
   
   const images = [
     {
-      src: "https://images.unsplash.com/photo-1518621012118-696072aa579a?w=400&h=400&fit=crop",
+      src: "/1.jpeg",
       caption: "You Made My Dreams Come True",
       delay: 0
     },
@@ -20,12 +20,12 @@ const AnimatedImageGrid: React.FC = () => {
       delay: 0.4
     },
     {
-      src: "https://images.unsplash.com/photo-1516589091380-5d8e87df6999?w=400&h=400&fit=crop",
+      src: "/3.jpeg",
       caption: "You Are My Everything",
       delay: 0.6
     },
     {
-      src: "https://images.unsplash.com/photo-1518197336700-b6e7d83b5b93?w=400&h=400&fit=crop",
+      src:  "/5.jpeg",
       caption: "Love Beyond Words",
       delay: 0.8
     },
@@ -69,10 +69,9 @@ const AnimatedImageGrid: React.FC = () => {
 
       <div className="grid-header">
         <h2 className="grid-title">
-          <span className="title-line">You Made</span>
-          <span className="title-line">My World</span>
-          <span className="title-line">Even More</span>
-          <span className="title-line">Beautiful</span>
+          <span className="title-line">My sweetu ❤️</span>
+          <span className="title-line">My World 🌎</span>
+          <span className="title-line">My Love 💋 </span>
         </h2>
       </div>
 
@@ -107,7 +106,8 @@ const AnimatedImageGrid: React.FC = () => {
 
       <div className="grid-message">
         <p className="romantic-message">
-          Every picture tells our story, every moment is a treasure 💕
+          Sweetu 💘 Shubhu <br />
+          Love You Forever 💜
         </p>
       </div>
     </div>
